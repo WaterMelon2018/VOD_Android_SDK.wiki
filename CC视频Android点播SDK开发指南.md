@@ -250,6 +250,53 @@ class DownloadDemo{
   }
 ```
 
+## 3.6 音频支持
+
+SDK音频播放由DWMediaPlayer类实现，DWMediaPlayer继承了Android的媒体播放器MediaPlayer类，并重载其prepare()和prepareAsync()方法。
+
+### 3.6.1 音频在线播放
+
+目前播放器默认支持的为视频播放，想要进行音频播放，在prepareAsync()之前则需要如下设置：
+
+```
+player.setDefaultPlayMode(MediaMode.AUDIO, onPlayModeListener);
+player.setAudioPlay(true);
+player.prepareAsync();
+```
+
+如果默认设置的为支持音视频模式，那么从视频切换到音频的方法为如下：
+
+```
+player.reset();
+player.setAudioPlay(true)
+player.prepareAsync();
+```
+
+注：onPlayModeListener的回调返回该视频节点信息支持的播放模式。如果没有节点信息，onPlayModeListener的回调返回为null。
+
+### 3.6.2 音频本地播放
+
+参考章节3.3.2
+
+### 3.6.3 音频下载
+
+参考3.5。
+
+下载前需要调用setDownloadMode(MediaMode downloadMode)来设置下载的模式
+音频的后缀存储为.mp3或者.m4a
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
