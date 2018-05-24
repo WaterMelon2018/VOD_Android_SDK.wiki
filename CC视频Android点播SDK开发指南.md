@@ -93,11 +93,11 @@ SDK视频上传由Uploader类实现，Uploader通过HTTP协议与服务端进行
 
 使用Uploader上传前，请先了解Uploader的工作流程：
 
-1.创建Uploader实例，初始化视频信息，此时Uploader进入等待状态（WAIT）。
-2.当需要开始上传时，调用start()方法开始上传，此时Uploader进入上传状态（UPLOAD）。
-3.当需要暂停上传时，调用pause()方法。另外，在上传过程中可能出现网络异常问题，当出现此问题时，Uploader默认会暂停当前上传操作，进入暂停状态（PAUSE）。
-4.当需要恢复上传时，调用resume()方法，若无网络异常等问题，此时Uploader会重新上传视频文件。
-5.当需要取消上作时，调用cancel()方法，此时Uploader会进入等待状态（WAIT）。
+1. 创建Uploader实例，初始化视频信息，此时Uploader进入等待状态（WAIT）。
+2. 当需要开始上传时，调用start()方法开始上传，此时Uploader进入上传状态（UPLOAD）。
+3. 当需要暂停上传时，调用pause()方法。另外，在上传过程中可能出现网络异常问题，当出现此问题时，Uploader默认会暂停当前上传操作，进入暂停状态（PAUSE）。
+4. 当需要恢复上传时，调用resume()方法，若无网络异常等问题，此时Uploader会重新上传视频文件。
+5. 当需要取消上作时，调用cancel()方法，此时Uploader会进入等待状态（WAIT）。
 
 创建Uploader实例需提供VideoInfo（视频信息）和 API KEY，使用示例如下：
 
