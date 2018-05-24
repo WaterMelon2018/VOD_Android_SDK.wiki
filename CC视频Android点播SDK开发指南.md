@@ -71,6 +71,28 @@ player.prepareAsync();
 
 当播放器准备播放完成后，调用start()方法开始播放视频。同时，DWMediaPlayer提供了getVideoStatusInfo（获取视频状态），getVideoTitle（获取视频标题）等方法，开发者可根据需要在应用中展示相应的信息。
 
+**选择清晰度播放**
+
+DWMediaPlayer提供了getDefinitions()方法获取当前播放的视频清晰度列表。如果需要切换视频的清晰度，可根据当前视频的清晰度对DWMediaPlayer进行设置。具体实现方式如下，
+
+```
+// 获取清晰度列表
+Map<String, Integer> definitions = player.getDefinitions();
+// 获取某种清晰度对应的状态码
+int definitionCode = definitions.get("definitionInfo");
+// 设置播放清晰度
+player.setDefinition(context, definitionCode);
+```
+
+**设置OnDreamWinErrorListener**
+
+DWMediaPlayer获取播放地址产生的异常需要通过OnDreamWinErrorListener来获取异常，需要用户自行设置该监听。
+
+```
+// 获取清晰度列表
+player.setOnDreamWinErrorListener(...)
+```
+
 ### 3.3.2本地播放
 
 在使用DWMediaPlayer播放本地视频时，与使用Android默认媒体播放器MediaPlayer播放本地视频的方法相同，仅需设置视频文件地址。具体实现方式如下，
