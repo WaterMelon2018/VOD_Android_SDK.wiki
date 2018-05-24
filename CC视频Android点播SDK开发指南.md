@@ -516,7 +516,7 @@ player.setSpeed();
 
 具体查看SpeedIjkMediaPlayActivity类，需要更改PlayFragment.java的onItemClickListener方法，启动intent为倍速intent。
 
-更多信息请参考CC视频开发者支持网站（http://doc.bokecc.com/），如果在使用SDK过程中遇到其他问题请联系CC客服进行反馈
+更多信息请参考CC视频（开发者支持网站 http://doc.bokecc.com/），如果在使用SDK过程中遇到其他问题请联系CC客服进行反馈
 
 
 
