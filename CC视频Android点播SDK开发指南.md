@@ -282,8 +282,76 @@ player.prepareAsync();
 
 参考3.5。
 
-下载前需要调用setDownloadMode(MediaMode downloadMode)来设置下载的模式
-音频的后缀存储为.mp3或者.m4a
+1. 下载前需要调用setDownloadMode(MediaMode downloadMode)来设置下载的模式
+2. 音频的后缀存储为.mp3或者.m4a
+
+# 4.功能使用
+
+## 4.1 移动端广告
+
+1. 本功能需要后台开通移动广告；
+2. 广告核心类DWMediaAD提供能了获取广告信息的方法，广告详细信息通过DWMediaADListener监听器回调来获取；
+3. 广告分为前贴和暂停，需要分别调用方法来获取。其中前贴目前提供了视频和图片广告，暂停只有图片广告。
+
+```
+……
+DWMediaAD mDWMediaAD = new DWMediaAD(dwMediaADlistener, USERID, videoId);
+mDWMediaAD.getFrontAD();
+mDWMediaAD.getPauseAD();
+……
+// 广告监听器
+private DWMediaADListener dwMediaADlistener = new DWMediaADListener({
+    @Override
+    public void onPauseAD(PauseADInfo info) { //回调暂停广告信息
+    ……
+    }
+    @Override
+    public void onFrontAD(FrontADInfo info) { //回调片头广告信息
+    ……
+    }
+    @Override
+    public void onFrontADError(DreamwinException e) {
+        ……
+    }
+    @Override
+    public void onPauseADError(DreamwinException e) {
+    }
+};
+```
+
+注：目前只提供获取广告信息的接口，广告界面需要用户自行实现，具体可参见普通版demo的ADMediaPlayActivity.java类文件。
+
+## 4.2 用户自定义参数播放统计功能
+
+支持用户自定义参数实现播放的统计，可以通过调用player的setCustomId(String customId)方法来实现，其中customId为用户自己定义的参数值。
+
+注：需要在prepareAsync()方法前调用才可以生效。
+
+
+## 4.3 视频打点功能
+
+支持用户自定义视频打点功能的回调，可以通过调用player的setOnHotspotListener(OnHotspotListener onHotspotListener)方法，当视频有打点信息时，在该接口中回调打点信息。
+
+## 4.4 视频问答功能
+
+支持用户自定义视频问答功能的回调，可以通过调用player的setOnQAMsgListener(OnQAMsgListener qaMsgListener)方法，当视频有问答信息时，在该接口中回调问答信息。
+
+问答信息回调的格式为JSONArray，单条问答信息的内容如下，请用户自行解析
+
+```
+{"id":99,"content":"内容","showTime":2,"explainInfo":"解释答案","jump":false,"backSecond":-1,
+"answers":[{"id":1045,"content":"A、答案A","right":false},{"id":1046,"content":"B、答案B","right":true},{"id":1047,"content":"C、答案C","right":false},{"id":1048,"content":"D、答案D","right":false}]}
+```
+
+
+
+
+
+
+
+
+
+
 
 
 
