@@ -343,6 +343,47 @@ private DWMediaADListener dwMediaADlistener = new DWMediaADListener({
 "answers":[{"id":1045,"content":"A、答案A","right":false},{"id":1046,"content":"B、答案B","right":true},{"id":1047,"content":"C、答案C","right":false},{"id":1048,"content":"D、答案D","right":false}]}
 ```
 
+## 4.5 视频显示字幕功能
+
+支持从服务器获取字幕资源并显示，可以通过调用player的setOnSubtitleMsgListener(OnSubtitleMsgListener onSubtitleMsgListener)方法，当有字幕资源时，在该接口中回调字幕信息。
+
+```
+player.setOnSubtitleMsgListener(new OnSubtitleMsgListener() {
+            @Override
+            public void onSubtitleMsg(String url, String font, int size, String color, String surroundColor, double bottom, String code) {
+	    url:字幕资源地址； font:字体名称，需要在工程的assets（没有请自行创建）文件夹下有对应的字体文件； size:字体大小； color:字体颜色；surroundColor:字体环绕色；
+	    bottom：距离底部的边距占手机屏幕宽度的百分比， code:字幕编码格式，如utf-8  
+	    注意：设置这些字幕样式需要在主线程操作
+            }
+});
+```
+
+## 4.6 错误处理
+
+DWMediaPlayer重载了MediaPlayer的setOnErrorListener()方法，如果需要在应用中提示错误信息，可调用此方法设置OnErrorListener。具体实现方式如下:
+
+```
+private OnErrorListener onErrorListener = new OnErrorListener() {
+  @Override
+  public boolean onError(MediaPlayer mp, int what, int extra) {
+    //TODO 处理错误信息
+    return false;
+  }
+};
+
+player.setOnErrorListener(onErrorListener);
+```
+
+
+
+
+
+
+
+
+
+
+
 
 
 
