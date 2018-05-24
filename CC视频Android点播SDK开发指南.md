@@ -71,7 +71,111 @@ player.prepareAsync();
 
 当播放器准备播放完成后，调用start()方法开始播放视频。同时，DWMediaPlayer提供了getVideoStatusInfo（获取视频状态），getVideoTitle（获取视频标题）等方法，开发者可根据需要在应用中展示相应的信息。
 
-### 3.3.2在线播放
+### 3.3.2本地播放
+
+在使用DWMediaPlayer播放本地视频时，与使用Android默认媒体播放器MediaPlayer播放本地视频的方法相同，仅需设置视频文件地址。具体实现方式如下，
+
+```
+String path = "/123456.MP4";
+DWMediaPlayer player = new DWMediaPlayer();
+
+//设置视频文件地址
+player.setDataSource(path);
+player.prepare();
+```
+当播放器准备完成后，调用start()方法即可开始播放视频。
+
+## 3.4视频上传
+
+SDK视频上传由Uploader类实现，Uploader通过HTTP协议与服务端进行通信，上传视频信息和视频文件。同时，SDK提供了上传回调接口UploadListener来监听视频上传流程，如果需要在应用中展示上传状态、上传进度等信息，可根据需要进行设置。
+
+### 3.4.1Uploader使用示例
+
+使用Uploader上传前，请先了解Uploader的工作流程：
+
+1.创建Uploader实例，初始化视频信息，此时Uploader进入等待状态（WAIT）。
+2.当需要开始上传时，调用start()方法开始上传，此时Uploader进入上传状态（UPLOAD）。
+3.当需要暂停上传时，调用pause()方法。另外，在上传过程中可能出现网络异常问题，当出现此问题时，Uploader默认会暂停当前上传操作，进入暂停状态（PAUSE）。
+4.当需要恢复上传时，调用resume()方法，若无网络异常等问题，此时Uploader会重新上传视频文件。
+5.当需要取消上作时，调用cancel()方法，此时Uploader会进入等待状态（WAIT）。
+
+创建Uploader实例需提供VideoInfo（视频信息）和 API KEY，使用示例如下：
+
+```
+VideoInfo videoInfo = new VideoInfo();
+videoInfo.setTitle("title");
+videoInfo.setTags("tag");
+videoInfo.setDescription("description"); 
+// 设置视频文件地址
+videoInfo.setFilePath("filePath");
+// 设置账号信息
+videoInfo.setUserId("USERID");
+// 设置回调信息
+videoInfo.setNotifyUrl(“NOTIFY_URL");
+Uploader uploader = new Uploader(videoInfo,"API_KEY");
+// 开始上传
+uploader.start();
+```
+
+VideoInfo是用来记录上传过程与视频相关的信息，具体介绍请参考sdk_doc，在初始化视频信息时，服务端需根据视频的标题、标签、描述等来创建视频，所以在使用VideoInfo创建Uploader实例时，请确保视频信息非空。
+
+v2.3.4新增：新增disconnectRequest()方法，可以立刻停止当前url请求，该方法需配合pause()和cancel()方法来使用。
+
+### 3.4.2设置上传回调
+
+Uploader在执行上传操作时，默认会检查是否设置了UploadListener。若已设置UploadListener，Uploader会回调UploadListener已实现的方法；若未设置，则不回调任何信息。UploadListener具体使用方法如下：
+
+```
+UploadListener uploadListener = new UploadListener(){
+  @Override
+  public void handleProcess(long range, long size, String videoId) {
+    // TODO 处理上传进度
+  }
+  @Override
+  public void handleException(DreamwinException exception, int status) {
+    // TODO 处理上传过程中出现的异常
+  }
+  @Override
+  public void handleStatus(VideoInfo videoInfo, int status) {
+    // TODO 处理上传回调的视频信息及上传状态，status=100(等待上传)、200(正在上传)、300(暂停上传)、400(上传完成)、500(上传失败)
+  }
+  @Override
+  public void handleCancel(String videoId) {
+    // TODO 处理取消上传的后续操作    
+  }
+  @Override
+  public void onVideoInfoUpdate(VideoInfo videoInfo) {
+    // TODO 上传信息更新回调，可以在这里保存最新的videoInfo状态    
+  }
+};
+uploader.setUploadListener(uploadListenner);
+```
+
+## 3.5视频下载
+
+SDK视频下载由Downloader类实现的，Downloader通过HTTP协议与服务端进行通信，获取视频下载地址。同时，SDK提供了下载回调接口DownloadListener来监听视频下载流程，如果需要向用户展示下载状态、下载进度等信息，可根据需要进行设置。
+
+### 3.5.1 Downloader使用示例
+
+在使用Downloader前，请先了解Downloader的工作流程：
+
+1. 创建Downloader实例，初始化视频文件下载信息，此时Downloader进入等待状态（WAIT）。
+1. 当需要开始下载时，调用start()方法，此时Downloader进入下载状态（DOWNLOAD）。
+当需要暂停下载时，调用pause()方法。另外，在下载过程中可能出现网络异常问题，当出现此问题时，Downloader默认会暂停下载操作，进入暂停状态（PAUSE）。
+当需要恢复下载时，调用resume()方法。若无网络异常等问题，此时Downloader会重新下载视频文件。
+当需要取消视频下载时，调用cancel()方法，此时Downloader会进入等待状态（WAIT）。
+创建Downloader实例需提供视频存储文件，视频ID，账户ID和API KEY。示例如下：
+
+
+
+
+
+
+
+
+
+
+
 
 
 
