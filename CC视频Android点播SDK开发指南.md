@@ -396,6 +396,8 @@ private OnErrorListener onErrorListener = new OnErrorListener() {
 player.setOnErrorListener(onErrorListener);
 ```
 
+## 4.7 如何更好的使用SDK Demo
+
 
 
 
