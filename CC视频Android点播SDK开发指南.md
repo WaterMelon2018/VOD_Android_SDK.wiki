@@ -496,6 +496,36 @@ HttpUtil.LOG_LEVEL = HttpLogLevel.DETAIL;
 在非加密的情况下，加上player.setHttpsPlay(false);
 ```
 
+# 7 附录
+
+## 7.1 倍速功能
+
+倍速功能使用第三方库IjkMediaPlayer v0.8.4来实现。倍速播放功能需要使用DWIjkMediaPlayer类，该类继承自第三方库IjkMediaPlayer的IjkMediaPlayer类，该类的使用方法和DWMediaPlayer一样。
+
+IjkMeidaPlayer的github地址如下：（请参考链接：https://github.com/Bilibili/ijkplayer）
+
+设置倍速方法如下：
+
+```
+player.setSpeed();
+```
+
+**ijkspeed文件夹为ijk所需要的so文件和jar，请放到自己的工程目录使用。**
+
+## 7.2 DEMO使用
+
+具体查看SpeedIjkMediaPlayActivity类，需要更改PlayFragment.java的onItemClickListener方法，启动intent为倍速intent。
+
+更多信息请参考CC视频开发者支持网站，如果在使用SDK过程中遇到其他问题请联系CC客服进行反馈
+
+
+
+
+
+
+
+
+
 
 
 
