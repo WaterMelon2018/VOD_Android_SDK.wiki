@@ -433,6 +433,26 @@ private String[] downloadVideoIds = new String[] {
     "111111"};
 ```
 
+### 4.7.2 功能模块简介
+
+Demo包含播放、上传和下载三个功能模块：
+
+1. 播放模块，展示了在线播放，屏幕缩放，清晰度切换，字幕等功能，具体实现请参考PlayFragment及MediaPlayActivity类。
+
+2. 上传模块，展示了视频上传的处理流程，及如何使用SDK进行后台上传，具体实现请参考UploadFragment及UploadService类。
+
+3. 下载模块，展示了视频下载的处理流程，及如何使用SDK进行后台下载，具体实现请参考DownloadFragment及DownloadService类。
+
+### 4.7.3  demo使用注意事项
+
+1. 音频相关请参考普通demo
+2. AccountInfoActivity.java里面增加了默认播放、下载的配置
+3. 下载部分数据表更新，老用户请卸载老demo在安装
+
+
+
+
+
 
 
 
