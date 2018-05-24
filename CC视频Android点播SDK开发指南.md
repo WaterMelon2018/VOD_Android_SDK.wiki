@@ -398,6 +398,47 @@ player.setOnErrorListener(onErrorListener);
 
 ## 4.7 如何更好的使用SDK Demo
 
+SDK Demo是使用SDK对接CC视频云服务的示例源码，目前支持Android4.0及以上版本。Demo的设计旨在展示SDK各项功能的使用方法，如果希望应用获得更好的使用体验，可根据需求自行更改。
+
+### 4.7.1 准备
+
+在编译安装Demo前，请按照以下操作进行配置：
+
+1. 设置帐户信息，在ConfigUtil类中配置USERID（帐户ID）和API KEY。
+
+```
+public final static String API_KEY = "API KEY";
+public final static String USERID = "123456";
+```
+
+2. 添加播放列表，在PlayFragment类中配置playVideoIds（可播放的视频ID）。
+
+```
+//TODO 待播放视频ID列表，可根据需求自定义
+private String[] playVideoIds = new String[] {
+    "123456",
+    "234567",
+    "345678", 
+    "111111"};
+```
+
+3. 添加下载列表，在DownloadFragment类中配置downloadVideoIds（可下载的视频ID）。
+
+```
+//TODO 待下载视频ID，可根据需求自定义
+private String[] downloadVideoIds = new String[] {
+    "123456",
+    "234567",
+    "345678", 
+    "111111"};
+```
+
+
+
+
+
+
+
 
 
 
