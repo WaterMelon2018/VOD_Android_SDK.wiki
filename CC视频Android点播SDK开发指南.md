@@ -160,11 +160,105 @@ SDK视频下载由Downloader类实现的，Downloader通过HTTP协议与服务�
 在使用Downloader前，请先了解Downloader的工作流程：
 
 1. 创建Downloader实例，初始化视频文件下载信息，此时Downloader进入等待状态（WAIT）。
-1. 当需要开始下载时，调用start()方法，此时Downloader进入下载状态（DOWNLOAD）。
-当需要暂停下载时，调用pause()方法。另外，在下载过程中可能出现网络异常问题，当出现此问题时，Downloader默认会暂停下载操作，进入暂停状态（PAUSE）。
-当需要恢复下载时，调用resume()方法。若无网络异常等问题，此时Downloader会重新下载视频文件。
-当需要取消视频下载时，调用cancel()方法，此时Downloader会进入等待状态（WAIT）。
+2. 当需要开始下载时，调用start()方法，此时Downloader进入下载状态（DOWNLOAD）。
+3. 当需要暂停下载时，调用pause()方法。另外，在下载过程中可能出现网络异常问题，当出现此问题时，Downloader默认会暂停下载操作，进入暂停状态（PAUSE）。
+4. 当需要恢复下载时，调用resume()方法。若无网络异常等问题，此时Downloader会重新下载视频文件。
+5. 当需要取消视频下载时，调用cancel()方法，此时Downloader会进入等待状态（WAIT）。
+
 创建Downloader实例需提供视频存储文件，视频ID，账户ID和API KEY。示例如下：
+
+```
+File file = new File("/123456.MP4");
+String videoId ="123456";
+Downloader downloader = new Downloader(file, videoId,"USERID","API_KEY");
+// 开始下载
+downloader.start();
+```
+
+SDK视频下载需指定文件存储路径，所以在创建Downloader实例时，请提供正确的文件存储路径。
+
+### 3.5.2 设置下载回调
+
+Downloader在执行下载操作时，默认会检查是否设置了DownloadListener。若已设置DownloadListener，Downloader会回调DownloadListener接口已实现的方法；若未设置，则不回调任何信息。DownloadListener使用方法如下：
+
+```
+DownloadListener downloadListener = new DownloadListener(){
+  @Override
+  public void handleProcess(long start, long end, String videoId) {
+    // TODO 处理下载进度
+  }
+
+  @Override
+  public void handleException(DreamwinException exception, int status) {
+    // TODO 处理下载过程中发生的异常信息        
+  }
+
+  @Override
+  public void handleStatus(String videoId, int status) {
+    // TODO 处理视频下载信息及相应状态
+  }
+
+  @Override
+  public void handleCancel(String videoId) {
+    // TODO 处理取消下载的后续操作
+  }
+};
+
+downloader.setDownloadListener(downloadListener);
+```
+
+### 3.5.3 选择清晰度下载
+
+流程如下：
+
+1. 创建Downloader实例；
+2. 调用setOnProcessDefinitionListener()方式设置清晰度回调；
+3. 调用getDefinitionMap()方法获取清晰度；
+4. 根据获取的清晰度，调用setDownloadDefinition()方法设置想要的清晰度；
+5. 调用start()下载指定清晰度。
+
+获取清晰度时需实现OnProcessDefinitionListener接口的onProcessDefinition()方法，并调用Downloader的setOnProcessDefinitionListener()方法设置获取清晰度回调，获取清晰度的示例如下：
+
+```
+class DownloadDemo{
+      private HashMap<Integer, String> dm;
+      private Downlaoder downloader;
+
+      private OnProcessDefinitionListener onProcessDefinitionListener = new OnProcessDefinitionListener(){
+          @Override
+          public void onProcessDefinition(HashMap<Integer, String> definitionMap) {
+              if(definitionMap != null){
+                  dm = definitionMap;
+              } else {
+                  Log.e("get definition error", "视频清晰度获取失败");
+              }
+          }
+
+          @Override
+          public void onProcessException(DreamwinException exception) {
+              Log.i("get definition exception", exception.getErrorCode().Value());
+          }
+
+      };
+
+      private getDefinition(){
+          downloader.setOnProcessDefinitionListener(onProcessDefinitionListener);
+          downloader.getDefinitionMap();
+      }
+      ……
+
+  }
+```
+
+
+
+
+
+
+
+
+
+
 
 
 
