@@ -463,56 +463,7 @@ Demo包含播放、上传和下载三个功能模块：
 2. AccountInfoActivity.java里面增加了默认播放、下载的配置
 3. 下载部分数据表更新，老用户请卸载老demo在安装
 
-# 5.API查询
-
-https://github.com/CCVideo/VOD_Android_SDK/tree/master/docs
-
-# 6.功能调试和问题反馈
-
-## 6.1 辅助调试工具
-
-SDK提供HTTP通信日志调试功能。在使用SDK进行播放、上传、下载过程中，如果遇到与网络通信相关的问题，可通过设置HTTP日志的级别获取通信信息。使用示例如下：
-
-```
-// 设置HTTP通信日志级别
-HttpUtil.LOG_LEVEL = HttpLogLevel.DETAIL;
-```
-
-默认日志级别为GENERAL（记录HTTP通信发生时间、响应状态码）。
-
-## 6.2 FAQ
-
-**Q：无法播放视频**
-
-```
-1.检查已配置的帐户是否开通移动端播放权限
-2. 根据HTTP通信日志，排查网络问题
-3. 检查视频状态是否正常
-```
-
-**上传视频出现异常**
-
-```
-1. 检查已配置的帐户是否开通了客户端上传权限
-2. 根据HTTP通信日志，排查网络问题
-```
-
-**下载视频出现异常**
-
-```
-1. 检查已配置的帐户是否开通了移动端权限
-2. 根据HTTP通信日志，排查网络问题
-3. 检查视频状态是否正常
-```
-**CC点播SDK和CC直播SDK同时引入时出现问题**
-
-```
-在非加密的情况下，加上player.setHttpsPlay(false);
-```
-
-# 7 附录
-
-## 7.1 倍速功能
+## 4.8 倍速功能
 
 倍速功能使用第三方库IjkMediaPlayer v0.8.4来实现。倍速播放功能需要使用DWIjkMediaPlayer类，该类继承自第三方库IjkMediaPlayer的IjkMediaPlayer类，该类的使用方法和DWMediaPlayer一样。
 
@@ -526,11 +477,56 @@ player.setSpeed();
 
 **ijkspeed文件夹为ijk所需要的so文件和jar，请放到自己的工程目录使用。**
 
-## 7.2 DEMO使用
+## 4.9 辅助调试工具
 
-具体查看SpeedIjkMediaPlayActivity类，需要更改PlayFragment.java的onItemClickListener方法，启动intent为倍速intent。
+SDK提供HTTP通信日志调试功能。在使用SDK进行播放、上传、下载过程中，如果遇到与网络通信相关的问题，可通过设置HTTP日志的级别获取通信信息。使用示例如下：
 
-更多信息请参考CC视频[开发者支持网站](http://doc.bokecc.com/)，如果在使用SDK过程中遇到其他问题请联系CC客服进行反馈
+```
+// 设置HTTP通信日志级别
+HttpUtil.LOG_LEVEL = HttpLogLevel.DETAIL;
+```
+
+默认日志级别为GENERAL（记录HTTP通信发生时间、响应状态码）。
+
+
+# 5.API查询
+
+https://github.com/CCVideo/VOD_Android_SDK/tree/master/docs
+
+# 6.Q&A
+
+## 6.1无法播放视频
+
+```
+1.检查已配置的帐户是否开通移动端播放权限
+2. 根据HTTP通信日志，排查网络问题
+3. 检查视频状态是否正常
+```
+
+## 6.2上传视频出现异常
+
+```
+1. 检查已配置的帐户是否开通了客户端上传权限
+2. 根据HTTP通信日志，排查网络问题
+```
+
+## 6.3下载视频出现异常
+
+```
+1. 检查已配置的帐户是否开通了移动端权限
+2. 根据HTTP通信日志，排查网络问题
+3. 检查视频状态是否正常
+```
+
+## 6.4CC点播SDK和CC直播SDK同时引入时出现问题
+
+```
+在非加密的情况下，加上player.setHttpsPlay(false);
+```
+
+
+
+
 
 
 
