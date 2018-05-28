@@ -272,6 +272,20 @@ class DownloadDemo{
   }
 ```
 
+### 3.5.4 设置下载重试次数
+
+```
+//设置下载重试次数，默认为0，可设置区间[0, 100]
+setReconnectLimit(int reconnectLimit)
+```
+
+### 3.5.5 设置超时时间
+
+```
+//设置网络请求的超时时间,区间[5000-30000]，单位为ms，默认值为10000ms
+setTimeOut(int timeOut)
+```
+
 ## 3.6 音频支持
 
 SDK音频播放由DWMediaPlayer类实现，DWMediaPlayer继承了Android的媒体播放器MediaPlayer类，并重载其prepare()和prepareAsync()方法。
