@@ -60,13 +60,79 @@ SDK视频播放由DWMediaPlayer类实现，DWMediaPlayer继承了Android的媒�
 
 使用SDK的在线播放功能时，仅需设置视频ID、账户ID、API KEY及Context（上下文信息）即可播放云端视频。具体实现方式如下：
 
+1. 配置布局文件
 ```
-String videoId ="123456"; 
-Context context = getApplicationContext();
-DWMediaPlayer player = new DWMediaPlayer();
-// 设置视频播放信息
-player.setVideoPlayInfo(videoId, "USERID", "API_KEY", context);
-player.prepareAsync();
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextureView
+        android:id="@+id/tv_paly_video"
+        android:layout_width="match_parent"
+        android:layout_height="200dp" />
+
+</LinearLayout>
+```
+
+2. 编写播放代码
+```
+public class MainActivity extends AppCompatActivity implements TextureView.SurfaceTextureListener, DWMediaPlayer.OnPreparedListener {
+    private TextureView tv_paly_video;
+    private SurfaceTexture mTexture;
+    private Surface surface;
+    private DWMediaPlayer player;
+    private String USERID = "在此配置账户ID";
+    private String API_KEY = "在此配置API KEY";
+    private String videoId = "在此配置视频ID";
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        tv_paly_video = findViewById(R.id.tv_paly_video);
+        tv_paly_video.setSurfaceTextureListener(this);
+
+        player = new DWMediaPlayer();
+        Context context = getApplicationContext();
+        // 设置视频播放信息
+        player.setVideoPlayInfo(videoId, USERID, API_KEY, context);
+        mTexture = tv_paly_video.getSurfaceTexture();
+
+    }
+
+    @Override
+    public void onPrepared(MediaPlayer mediaPlayer) {
+        if (mediaPlayer != null) {
+            mediaPlayer.start();
+        }
+    }
+
+    @Override
+    public void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i1) {
+        this.surface = new Surface(surfaceTexture);
+        player.reset();
+        player.prepareAsync();
+        player.setOnPreparedListener(this);
+        player.setSurface(surface);
+    }
+
+    @Override
+    public void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i1) {
+
+    }
+
+    @Override
+    public boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        return false;
+    }
+
+    @Override
+    public void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+
+    }
+
+}
 ```
 
 当播放器准备播放完成后，调用start()方法开始播放视频。同时，DWMediaPlayer提供了getVideoStatusInfo（获取视频状态），getVideoTitle（获取视频标题）等方法，开发者可根据需要在应用中展示相应的信息。
