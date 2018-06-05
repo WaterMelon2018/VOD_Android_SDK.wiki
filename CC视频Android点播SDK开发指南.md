@@ -1,4 +1,4 @@
-# 1.概述
+# 1. 概述
 CC视频Android SDK是基于Android API实现的类库，支持Android2.3及以上版本，开发者可通过此SDK对接CC视频云服务平台，进行播放、上传和下载操作。
 ## 1.1 功能特性
 |           功能                             | 描述       |
@@ -21,7 +21,7 @@ CC视频Android SDK是基于Android API实现的类库，支持Android2.3及以�
 * 准备接入CC视频的点播SDK功能
 * 对CC点播产品使用方法有基础的了解，[使用帮助地址](http://doc.bokecc.com/vod/nav/)。
 
-# 2.开发准备
+# 2. 开发准备
 
 ## 2.1 开发环境
 * Android Studio : Android 开发IDE
@@ -35,7 +35,7 @@ CC视频Android SDK是基于Android API实现的类库，支持Android2.3及以�
 -keep public interface com.bokecc.sdk.mobile.**{*;}
 ```
 
-# 3.快速集成
+# 3. 快速集成
 
 首先，需要下载最新版本的SDK，下载地址为：[CCVideo/VOD_Android_SDK](https://github.com/CCVideo/VOD_Android_SDK)
 
@@ -52,11 +52,11 @@ CC视频Android SDK是基于Android API实现的类库，支持Android2.3及以�
 <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 ```
 
-## 3.3视频播放
+## 3.3 视频播放
 
 SDK视频播放由DWMediaPlayer类实现，DWMediaPlayer继承了Android的媒体播放器MediaPlayer类，并重载其prepare()和prepareAsync()方法。使用DWMediaPlayer既可播放CC视频云服务平台下的视频（以下简称在线播放），也可播放本地视频。
 
-### 3.3.1在线播放
+### 3.3.1 在线播放
 
 使用SDK的在线播放功能时，仅需设置视频ID、账户ID、API KEY及Context（上下文信息）即可播放云端视频。具体实现方式如下：
 
@@ -159,7 +159,7 @@ DWMediaPlayer获取播放地址产生的异常需要通过OnDreamWinErrorListene
 player.setOnDreamWinErrorListener(...)
 ```
 
-### 3.3.2本地播放
+### 3.3.2 本地播放
 
 在使用DWMediaPlayer播放本地视频时，与使用Android默认媒体播放器MediaPlayer播放本地视频的方法相同，仅需设置视频文件地址。具体实现方式如下，
 
@@ -173,11 +173,11 @@ player.prepare();
 ```
 当播放器准备完成后，调用start()方法即可开始播放视频。
 
-## 3.4视频上传
+## 3.4 视频上传
 
 SDK视频上传由Uploader类实现，Uploader通过HTTP协议与服务端进行通信，上传视频信息和视频文件。同时，SDK提供了上传回调接口UploadListener来监听视频上传流程，如果需要在应用中展示上传状态、上传进度等信息，可根据需要进行设置。
 
-### 3.4.1Uploader使用示例
+### 3.4.1 Uploader使用示例
 
 使用Uploader上传前，请先了解Uploader的工作流程：
 
@@ -209,7 +209,7 @@ VideoInfo是用来记录上传过程与视频相关的信息，具体介绍请�
 
 v2.3.4新增：新增disconnectRequest()方法，可以立刻停止当前url请求，该方法需配合pause()和cancel()方法来使用。
 
-### 3.4.2设置上传回调
+### 3.4.2 设置上传回调
 
 Uploader在执行上传操作时，默认会检查是否设置了UploadListener。若已设置UploadListener，Uploader会回调UploadListener已实现的方法；若未设置，则不回调任何信息。UploadListener具体使用方法如下：
 
@@ -239,7 +239,7 @@ UploadListener uploadListener = new UploadListener(){
 uploader.setUploadListener(uploadListenner);
 ```
 
-## 3.5视频下载
+## 3.5 视频下载
 
 SDK视频下载由Downloader类实现的，Downloader通过HTTP协议与服务端进行通信，获取视频下载地址。同时，SDK提供了下载回调接口DownloadListener来监听视频下载流程，如果需要向用户展示下载状态、下载进度等信息，可根据需要进行设置。
 
@@ -387,7 +387,7 @@ player.prepareAsync();
 1. 下载前需要调用setDownloadMode(MediaMode downloadMode)来设置下载的模式
 2. 音频的后缀存储为.mp3或者.m4a
 
-# 4.功能使用
+# 4. 功能使用
 
 ## 4.1 移动端广告
 
@@ -523,7 +523,7 @@ Demo包含播放、上传和下载三个功能模块：
 
 3. 下载模块，展示了视频下载的处理流程，及如何使用SDK进行后台下载，具体实现请参考DownloadFragment及DownloadService类。
 
-### 4.7.3  demo使用注意事项
+### 4.7.3 demo使用注意事项
 
 1. 音频相关请参考普通demo
 2. AccountInfoActivity.java里面增加了默认播放、下载的配置
@@ -555,13 +555,13 @@ HttpUtil.LOG_LEVEL = HttpLogLevel.DETAIL;
 默认日志级别为GENERAL（记录HTTP通信发生时间、响应状态码）。
 
 
-# 5.API查询
+# 5. API查询
 
-https://github.com/CCVideo/VOD_Android_SDK/tree/master/docs
+https://github.com/CCVideo/VOD_Android_SDK/tree/master/doc/api
 
-# 6.Q&A
+# 6. Q&A
 
-## 6.1无法播放视频
+## 6.1 无法播放视频
 
 ```
 1.检查已配置的帐户是否开通移动端播放权限
@@ -569,14 +569,14 @@ https://github.com/CCVideo/VOD_Android_SDK/tree/master/docs
 3. 检查视频状态是否正常
 ```
 
-## 6.2上传视频出现异常
+## 6.2 上传视频出现异常
 
 ```
 1. 检查已配置的帐户是否开通了客户端上传权限
 2. 根据HTTP通信日志，排查网络问题
 ```
 
-## 6.3下载视频出现异常
+## 6.3 下载视频出现异常
 
 ```
 1. 检查已配置的帐户是否开通了移动端权限
@@ -584,7 +584,7 @@ https://github.com/CCVideo/VOD_Android_SDK/tree/master/docs
 3. 检查视频状态是否正常
 ```
 
-## 6.4CC点播SDK和CC直播SDK同时引入时出现问题
+## 6.4 CC点播SDK和CC直播SDK同时引入时出现问题
 
 ```
 在非加密的情况下，加上player.setHttpsPlay(false);
