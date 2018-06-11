@@ -554,7 +554,7 @@ HttpUtil.LOG_LEVEL = HttpLogLevel.DETAIL;
 
 默认日志级别为GENERAL（记录HTTP通信发生时间、响应状态码）。
 
-## 4.9 问答统计功能
+## 4.10 问答统计功能
 
 要统计问答的结果，只需在提交答案时调用下面这个方法：
 
