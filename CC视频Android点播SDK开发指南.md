@@ -558,9 +558,14 @@ HttpUtil.LOG_LEVEL = HttpLogLevel.DETAIL;
 
 要统计问答的结果，只需在提交答案时调用下面这个方法：
 
+
 ```
-// 设置HTTP通信日志级别
-HttpUtil.LOG_LEVEL = HttpLogLevel.DETAIL;
+* @param vid 加密的视频ID
+* @param qid 问题ID
+* @param answer 用户选择的选项ID，以逗号分隔多个选项ID。如1345是单选；2067,3092,4789是多选。
+* @param status 用户答题的结果。1=正确；0=错误。
+
+QaStatistics.reportQaResult(String vid, String qid, String answer, String status);
 ```
 
 
