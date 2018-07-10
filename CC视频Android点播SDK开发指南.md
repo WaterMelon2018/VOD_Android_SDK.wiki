@@ -561,6 +561,64 @@ VideoCompress.compressVideoHigh(filePath, compressOutPut, new VideoCompress.Comp
             });
 ```
 
+中质量压缩：
+```
+* @param filePath 源文件路径
+* @param compressOutPut 输出文件路径
+* @param VideoCompress.CompressListener 压缩过程监听
+VideoCompress.compressVideoMedium(filePath, compressOutPut, new VideoCompress.CompressListener() {
+                @Override
+                public void onStart() {
+                    
+                }
+
+                @Override
+                public void onSuccess() {
+                    
+
+                }
+
+                @Override
+                public void onFail() {
+                    
+                }
+
+                @Override
+                public void onProgress(float percent) {
+                    
+                }
+            });
+```
+
+低质量压缩：
+```
+* @param filePath 源文件路径
+* @param compressOutPut 输出文件路径
+* @param VideoCompress.CompressListener 压缩过程监听
+VideoCompress.compressVideoLow(filePath, compressOutPut, new VideoCompress.CompressListener() {
+                @Override
+                public void onStart() {
+                    
+                }
+
+                @Override
+                public void onSuccess() {
+                    
+
+                }
+
+                @Override
+                public void onFail() {
+                    
+                }
+
+                @Override
+                public void onProgress(float percent) {
+                    
+                }
+            });
+```
+
 ## 4.8 倍速功能
 
 倍速功能使用第三方库IjkMediaPlayer v0.8.4来实现。倍速播放功能需要使用DWIjkMediaPlayer类，该类继承自第三方库IjkMediaPlayer的IjkMediaPlayer类，该类的使用方法和DWMediaPlayer一样。
