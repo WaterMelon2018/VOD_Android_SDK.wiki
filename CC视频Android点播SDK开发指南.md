@@ -665,14 +665,14 @@ QaStatistics.reportQaResult(String vid, String qid, String answer, String status
 * @param enable 视频是否可以完整播放 0:不允许完整播放 1:允许完整播放
 * @param freetime 视频试看时间,单位:秒
 * @param messaage 不允许播放,或者试看结束时播放器显示的提示内容
-```     
+    
 player.setOnAuthMsgListener(new OnAuthMsgListener() {
             @Override
             public void onAuthMsg(int enable,int freetime, String messaage) {
                 
             }
         });
-
+``` 
 # 5. API查询
 
 https://github.com/CCVideo/VOD_Android_SDK/tree/master/doc/api
