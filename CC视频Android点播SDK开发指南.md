@@ -98,7 +98,7 @@ public class MainActivity extends AppCompatActivity implements TextureView.Surfa
         player = new DWMediaPlayer();
         Context context = getApplicationContext();
         // 设置视频播放信息
-        player.setVideoPlayInfo(videoId, USERID, API_KEY,VERIFICATION_CODE, context);
+        player.setVideoPlayInfo(videoId, USERID, API_KEY,verificationCode, context);
         mTexture = tv_paly_video.getSurfaceTexture();
 
     }
