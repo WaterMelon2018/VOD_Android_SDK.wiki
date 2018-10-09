@@ -255,12 +255,12 @@ SDK视频下载由Downloader类实现的，Downloader通过HTTP协议与服务�
 4. 当需要恢复下载时，调用resume()方法。若无网络异常等问题，此时Downloader会重新下载视频文件。
 5. 当需要取消视频下载时，调用cancel()方法，此时Downloader会进入等待状态（WAIT）。
 
-创建Downloader实例需提供视频存储文件，视频ID，账户ID和API KEY。示例如下：
+创建Downloader实例需提供视频存储文件，视频ID，账户ID，API KEY和授权下载码verificationCode（开通授权下载功能的账号需要配置此参数，没有开通的verificationCode填空值）。示例如下：
 
 ```
 File file = new File("/123456.MP4");
 String videoId ="123456";
-Downloader downloader = new Downloader(file, videoId,"USERID","API_KEY");
+Downloader downloader = new Downloader(file, videoId,"USERID","API_KEY",verificationCode);
 // 开始下载
 downloader.start();
 ```
