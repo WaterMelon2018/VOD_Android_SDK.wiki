@@ -8,7 +8,7 @@ CC视频Android SDK是基于Android API实现的类库，支持Android2.3及以�
 | 播放统计  | 支持用户自定义参数实现播放的统计 |
 | 视频打点  | 支持用户自定义视频打点功能的回调 |
 | 视频问答  | 支持用户自定义视频问答功能的回调 |
-| 视频字幕  | 支持从服务器获取字幕资源并显示 |
+| 视频字幕  | 支持双字幕切换显示 |
 | 视频上传  | 支持断点续传视频信息和视频文件 |
 | 视频下载  | 支持断点续传下载视频 |
 | 音频播放  | 支持音频在线播放和本地播放 |
@@ -261,6 +261,10 @@ SDK视频下载由Downloader类实现的，Downloader通过HTTP协议与服务�
 File file = new File("/123456.MP4");
 String videoId ="123456";
 Downloader downloader = new Downloader(file, videoId,"USERID","API_KEY",verificationCode);
+//设置下载重连次数 取值范围（0--100）,Demo设置的是重试60次
+downloader.setReconnectLimit(ConfigUtil.DOWNLOAD_RECONNECT_LIMIT);
+//设置下载重连间隔，单位ms，demo设置是3000ms
+downloader.setDownloadRetryPeriod(3 * 1000);
 // 开始下载
 downloader.start();
 ```
