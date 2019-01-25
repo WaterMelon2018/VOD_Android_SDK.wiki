@@ -473,7 +473,7 @@ player.setOnSubtitleMsgListener(new OnSubtitleMsgListener() {
             @Override
             public void onDefSubtitle(final int defaultSubtitle) {
                 //默认显示字幕
-                0默认显示第一种字幕，1默认显示第二种字幕，2显示双语字幕
+                0默认显示第一种字幕，1默认显示第二种字幕，2默认显示双语字幕
                 
             }
         });
