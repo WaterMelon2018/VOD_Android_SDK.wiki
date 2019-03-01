@@ -34,6 +34,10 @@ CC视频Android SDK是基于Android API实现的类库，支持Android2.3及以�
 -dontwarn com.bokecc.sdk.mobile.**
 -keep public class com.bokecc.sdk.mobile.**{*;}
 -keep public interface com.bokecc.sdk.mobile.**{*;}
+
+-dontwarn org.apache.http.**
+-keep class org.apache.http.**{ *;}
+
 ```
 
 # 3. 快速集成
