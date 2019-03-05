@@ -38,6 +38,11 @@ CC视频Android SDK是基于Android API实现的类库，支持Android2.3及以�
 -dontwarn org.apache.http.**
 -keep class org.apache.http.**{ *;}
 
+#如果使用了倍速播放功能，还需要以下配置
+-keep class tv.danmaku.ijk.media.player.** {*;}
+-keep class tv.danmaku.ijk.media.player.IjkMediaPlayer{*;}
+-keep class tv.danmaku.ijk.media.player.ffmpeg.FFmpegApi{*;}
+
 ```
 
 # 3. 快速集成
