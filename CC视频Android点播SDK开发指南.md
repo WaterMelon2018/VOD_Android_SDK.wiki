@@ -490,7 +490,32 @@ player.setOnSubtitleMsgListener(new OnSubtitleMsgListener() {
 
 ```
 
-## 4.6 错误处理
+## 4.6 访客信息收集功能
+
+支持从服务器获取访客信息收集设置并显示，可以通过调用player的setOnVisitMsgListener(OnVisitMsgListener onVisitMsgListener)方法，当有访客信息收集设置时，在该接口中回调访客信息收集设置并展示。
+
+```
+player.setOnVisitMsgListener(new OnVisitMsgListener() {
+            @Override
+            public void onVisitMsg(int appearTime, String imageURL, int isJump, String jumpURL, String title, String 
+                        visitorId, JSONArray visitorMessage) {
+
+/**访客信息收集
+     * @param appearTime 收集器出现的时间(S)
+     * @param imageURL 图片地址
+     * @param isJump 是否需要跳过 1跳过,0不跳过
+     * @param jumpURL 图片跳转的地址
+     * @param title 收集器名称
+     * @param visitorId 收集器ID
+     * @param visitorMessage //要收集的信息
+     */
+                
+            }
+        });
+
+```
+
+## 4.7 错误处理
 
 DWMediaPlayer重载了MediaPlayer的setOnErrorListener()方法，如果需要在应用中提示错误信息，可调用此方法设置OnErrorListener。具体实现方式如下:
 
