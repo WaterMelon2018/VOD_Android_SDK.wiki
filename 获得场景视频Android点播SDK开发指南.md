@@ -194,11 +194,14 @@ public class MainActivity extends AppCompatActivity implements TextureView.Surfa
         setContentView(R.layout.activity_main);
         tv_paly_video = findViewById(R.id.tv_paly_video);
         tv_paly_video.setSurfaceTextureListener(this);
-
         player = new DWMediaPlayer();
         Context context = getApplicationContext();
+        // 播放DRM加密视频需要这行代码，播放非加密视频不需要
+        player.setDRMServerPort(HuodeApplication.getDrmServerPort());
         // 设置视频播放信息
         player.setVideoPlayInfo(videoId, USERID, API_KEY,verificationCode, context);
+        // 重置DRMServer()，播放非加密视频不需要
+        HuodeApplication.getDRMServer().reset();
         mTexture = tv_paly_video.getSurfaceTexture();
 
     }
@@ -213,7 +216,6 @@ public class MainActivity extends AppCompatActivity implements TextureView.Surfa
     @Override
     public void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i1) {
         this.surface = new Surface(surfaceTexture);
-        player.reset();
         player.prepareAsync();
         player.setOnPreparedListener(this);
         player.setSurface(surface);
@@ -263,15 +265,20 @@ player.setOnDreamWinErrorListener(...)
 
 ### 3.3.2 本地播放
 
-在使用DWMediaPlayer播放本地视频时，与使用Android默认媒体播放器MediaPlayer播放本地视频的方法相同，仅需设置视频文件地址。具体实现方式如下，
+在使用DWMediaPlayer播放本地视频时，使用setOfflineVideoPath设置视频文件地址。具体实现方式如下，
 
 ```
-String path = "/123456.MP4";
+String path = "/123456.pcm";
 DWMediaPlayer player = new DWMediaPlayer();
 
+// 播放pcm加密视频需要设置此行设置，播放非加密的mp4不需要此行设置
+player.setDRMServerPort(HuodeApplication.getDrmServerPort());
 //设置视频文件地址
-player.setDataSource(path);
-player.prepare();
+player.setOfflineVideoPath(localVideoPath,context);
+// 播放pcm加密视频需要设置此行设置，播放非加密的mp4不需要此行设置
+HuodeApplication.getDRMServer().resetLocalPlay();
+
+player.prepareAsync();
 ```
 当播放器准备完成后，调用start()方法即可开始播放视频。
 
@@ -358,13 +365,25 @@ SDK视频下载由Downloader类实现的，Downloader通过HTTP协议与服务�
 创建Downloader实例需提供视频存储文件，视频ID，账户ID，API KEY和授权下载码verificationCode（开通授权下载功能的账号需要配置此参数，没有开通的verificationCode填空值）。示例如下：
 
 ```
-File file = new File("/123456.MP4");
-String videoId ="123456";
-Downloader downloader = new Downloader(file, videoId,"USERID","API_KEY",verificationCode);
-//设置下载重连次数 取值范围（0--100）,Demo设置的是重试60次
-downloader.setReconnectLimit(ConfigUtil.DOWNLOAD_RECONNECT_LIMIT);
-//设置下载重连间隔，单位ms，demo设置是3000ms
-downloader.setDownloadRetryPeriod(3 * 1000);
+//注意下载路径不要带文件后缀名
+String downloadPath = "/storage/emulated/0/HuodeDownload/video";
+Downloader downloader = new Downloader(downloadPath,videoId, "USERID","API_KEY",verificationCode);
+        //设置下载重连次数 取值范围（0--100）,Demo设置的是重试60次
+        downloader.setReconnectLimit(ConfigUtil.DOWNLOAD_RECONNECT_LIMIT);
+        //设置下载重连间隔，单位ms，demo设置是3000ms
+        downloader.setDownloadRetryPeriod(3 * 1000);
+        downloader.setDownloadDefinition(downloadInfo.getDefinition());
+        downloader.setHttps(false);
+
+        //下载模式
+        int downloadMode = downloadInfo.getDownloadMode();
+        if (downloadMode==0){
+            downloader.setDownloadMode(MediaMode.VIDEOAUDIO);
+        }else if (downloadMode==1){
+            downloader.setDownloadMode(MediaMode.VIDEO);
+        }else if (downloadMode==2){
+            downloader.setDownloadMode(MediaMode.AUDIO);
+        }
 // 开始下载
 downloader.start();
 ```
@@ -396,6 +415,11 @@ DownloadListener downloadListener = new DownloadListener(){
   public void handleCancel(String videoId) {
     // TODO 处理取消下载的后续操作
   }
+
+ @Override
+ public void getFormat(String format) {
+       //获得文件的格式format        
+  }           
 };
 
 downloader.setDownloadListener(downloadListener);
@@ -489,9 +513,7 @@ player.prepareAsync();
 ### 3.6.3 音频下载
 
 参考3.5。
-
-1. 下载前需要调用setDownloadMode(MediaMode downloadMode)来设置下载的模式
-2. 音频的后缀存储为.mp3或者.m4a
+下载前需要调用setDownloadMode(MediaMode downloadMode)来设置下载的模式
 
 # 4. 功能使用
 
@@ -527,7 +549,7 @@ private DWMediaADListener dwMediaADlistener = new DWMediaADListener({
 };
 ```
 
-注：目前只提供获取广告信息的接口，广告界面需要用户自行实现，具体可参见普通版demo的ADMediaPlayActivity.java类文件。
+注：目前只提供获取广告信息的接口，广告界面需要用户自行实现
 
 ## 4.2 用户自定义参数播放统计功能
 
@@ -614,7 +636,7 @@ private OnErrorListener onErrorListener = new OnErrorListener() {
   @Override
   public boolean onError(MediaPlayer mp, int what, int extra) {
     //TODO 处理错误信息
-    return false;
+    return true;
   }
 };
 
@@ -623,7 +645,7 @@ player.setOnErrorListener(onErrorListener);
 
 ## 4.7 如何更好的使用SDK Demo
 
-SDK Demo是使用SDK对接CC视频云服务的示例源码，目前支持Android4.0及以上版本。Demo的设计旨在展示SDK各项功能的使用方法，如果希望应用获得更好的使用体验，可根据需求自行更改。
+SDK Demo是使用SDK对接获得场景视频云服务的示例源码，目前支持Android4.0及以上版本。Demo的设计旨在展示SDK各项功能的使用方法，如果希望应用获得更好的使用体验，可根据需求自行更改。
 
 ### 4.7.1 准备
 
