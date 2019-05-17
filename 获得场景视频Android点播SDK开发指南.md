@@ -65,7 +65,8 @@ allprojects {
 ```
 2.在App的build.gradle的文件中添加依赖
 ```
-//获得场景视频SDK，必须引入
+dependencies {
+    //获得场景视频SDK，必须引入
     implementation 'com.bokecc:vod:2.19.5'
     //播放加密视频必须引用http
     implementation 'com.bokecc:http:1.1.0'
@@ -75,6 +76,7 @@ allprojects {
     implementation 'com.bokecc:drmv6:2.19.0'
     //上传视频时使用压缩功能时需要引用
     implementation 'com.bokecc:compressvideo:1.0.0'
+}
 ```
 
 ### 3.1.2 以引用Jar包的方式导入SDK
