@@ -20,8 +20,8 @@
 
 本文档为技术文档，需要阅读者：
 * 具备基本的Android开发能力
-* 准备接入CC视频的点播SDK功能
-* 对CC点播产品使用方法有基础的了解，[使用帮助地址](http://doc.bokecc.com/vod/nav/)。
+* 准备接入获得场景视频的点播SDK功能
+* 对获得场景视频点播产品使用方法有基础的了解，[使用帮助地址](http://doc.bokecc.com/vod/nav/)。
 
 # 2. 开发准备
 
@@ -30,7 +30,7 @@
 * Android SDK : Android 官方SDK
 
 ## 2.2 混淆配置
- CCSDK.jar已经过混淆处理，如果需要对应用进行混淆编译，请在混淆的配置文件中加入以下代码，以避免SDK被二次混淆编译：
+ SDK已经过混淆处理，如果需要对应用进行混淆编译，请在混淆的配置文件中加入以下代码，以避免SDK被二次混淆编译：
 ```
 -dontwarn com.bokecc.sdk.mobile.**
 -keep public class com.bokecc.sdk.mobile.**{*;}
@@ -48,11 +48,37 @@
 
 # 3. 快速集成
 
-首先，需要下载最新版本的SDK，下载地址为：[CCVideo/VOD_Android_SDK](https://github.com/CCVideo/VOD_Android_SDK)
+有两种引入SDK的方式，第一种是使用Gradle方式，第二种是引用Jar包，需要下载最新版本的SDK，下载地址为：[CCVideo/VOD_Android_SDK](https://github.com/CCVideo/VOD_Android_SDK)
 
-## 3.1 导入jar
+## 3.1 导入SDK
 
-将CCSDK.jar添加到Android项目中，并配置当前项目可正确的引用此类库
+### 3.1.1 使用Gradle方式
+1.在Project的build.gradle的文件配置 maven {url 'https://dl.bintray.com/bokecc/maven'}
+```
+allprojects {
+    repositories {
+        google()
+        jcenter()
+        maven {url 'https://dl.bintray.com/bokecc/maven'}
+    }
+}
+```
+2.在App的build.gradle的文件中添加依赖
+```
+//获得场景视频SDK，必须引入
+    implementation 'com.bokecc:vod:2.19.5'
+    //播放加密视频必须引用http
+    implementation 'com.bokecc:http:1.1.0'
+    //使用DWIjkMediaPlayer 倍速播放器引入
+    implementation 'com.bokecc:speedplay:2.19.0'
+    //下载和播放本地v6加密的视频必须引用
+    implementation 'com.bokecc:drmv6:2.19.0'
+    //上传视频时使用压缩功能时需要引用
+    implementation 'com.bokecc:compressvideo:1.0.0'
+```
+
+### 3.1.2 以引用Jar包的方式导入SDK
+将Huodesdk.jar添加到Android项目中，并配置当前项目可正确的引用此类库
 
 ## 3.2 配置项目的网络权限和文件读写权限：
 
