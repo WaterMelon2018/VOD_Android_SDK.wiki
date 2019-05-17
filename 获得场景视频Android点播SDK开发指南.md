@@ -744,33 +744,11 @@ public class DataUtil {
 ```
 然后注释掉com.bokecc.vod.MainActivity中的initData()方法，调用DataUtil.getVideoList()获得数据填充;
 
-```
-//TODO 待播放视频ID列表，可根据需求自定义
-private String[] playVideoIds = new String[] {
-    "123456",
-    "234567",
-    "345678", 
-    "111111"};
-```
+## 5.3 demo使用注意事项
+由于开发环境的不同，可能demo导入时会遇到一些问题，请根据IDE的提示解决，一般都能顺利解决
 
-3. 添加下载列表，在DownloadFragment类中配置downloadVideoIds（可下载的视频ID）。
 
-```
-//TODO 待下载视频ID，可根据需求自定义
-private String[] downloadVideoIds = new String[] {
-    "123456",
-    "234567",
-    "345678", 
-    "111111"};
-```
-
-### 4.7.3 demo使用注意事项
-
-1. 音频相关请参考普通demo
-2. AccountInfoActivity.java里面增加了默认播放、下载的配置
-3. 下载部分数据表更新，老用户请卸载老demo在安装
-
-### 4.7.4 使用Demo的视频压缩功能
+## 5.4 使用Demo的视频压缩功能
 
 Demo提供了视频压缩功能，可以选择高质量压缩、中质量压缩、低质量压缩，压缩质量越高，压缩出来的文件就相对较大
 高质量压缩：
@@ -859,28 +837,29 @@ VideoCompress.compressVideoLow(filePath, compressOutPut, new VideoCompress.Compr
                 }
             });
 ```
-# 5. API查询
+# 6. API查询
 
 https://github.com/CCVideo/VOD_Android_SDK/tree/master/doc/api
 
-# 6. Q&A
+# 7. Q&A
 
-## 6.1 无法播放视频
+## 7.1 无法播放视频
 
 ```
 1.检查已配置的帐户是否开通移动端播放权限
 2. 根据HTTP通信日志，排查网络问题
 3. 检查视频状态是否正常
+4.userid和key是否配置正确
 ```
 
-## 6.2 上传视频出现异常
+## 7.2 上传视频出现异常
 
 ```
 1. 检查已配置的帐户是否开通了客户端上传权限
 2. 根据HTTP通信日志，排查网络问题
 ```
 
-## 6.3 下载视频出现异常
+## 7.3 下载视频出现异常
 
 ```
 1. 检查已配置的帐户是否开通了移动端权限
@@ -888,16 +867,16 @@ https://github.com/CCVideo/VOD_Android_SDK/tree/master/doc/api
 3. 检查视频状态是否正常
 ```
 
-## 6.4 CC点播SDK和CC直播SDK同时引入时出现问题
+## 7.4 获得场景视频点播SDK和直播SDK同时引入时出现问题
 
 ```
 在非加密的情况下，加上player.setHttpsPlay(false);
 ```
 
-## 6.5 错误码
+## 7.5 错误码
 
 ```
-CC定义错误码：
+自定义错误码：
 int NETWORK_ERROR = -10;//网络错误
 int PROCESS_FAIL = -11;//过程失败
 int INVALID_REQUEST = -12;//请求无效
@@ -926,7 +905,7 @@ int MEDIA_ERROR_UNSUPPORTED = -1010;//数据不支持
 int MEDIA_ERROR_TIMED_OUT = -110;//数据超时
 ```
 
-## 6.6 适配Android 9.0
+## 7.6 适配Android 9.0及以上系统
 在AndroidManifest.xml文件下进行以下配置
 
 ```
@@ -950,6 +929,22 @@ int MEDIA_ERROR_TIMED_OUT = -110;//数据超时
  </application>
 
 ```
+
+# 8. 更新日志
+|           版次                             | 更新内容       |日期       |
+| :--------------------------------------- | :------- |:------- |
+| 视频播放  | 支持视频播放和本地播放 |2019.05.17|
+| 移动端广告  | 支持添加视频前贴广告和暂停广告 |
+| 播放统计  | 支持用户自定义参数实现播放的统计 |
+| 视频打点  | 支持用户自定义视频打点功能的回调 |
+| 视频问答  | 支持用户自定义视频问答功能的回调 |
+| 视频字幕  | 支持双字幕切换显示 |
+| 视频上传  | 支持断点续传视频信息和视频文件 |
+| 视频下载  | 支持断点续传下载视频 |
+| 音频播放  | 支持音频在线播放和本地播放 |
+| 音频下载  | 支持音频下载 |
+| 授权验证  | 支持为视频配置授权码 |
+| 访客信息收集  | 支持在播放视频的时候弹出访客信息收集框 |
 
 
 
