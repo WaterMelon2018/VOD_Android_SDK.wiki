@@ -723,7 +723,7 @@ public static final String key = "";
 第一种方式：从服务端获取要播放的数据，自行解析填充数据，将Demo的播放数据地址修改为自己的，修改地址的类是com.bokecc.vod.ConfigUtil，
 修改这个常量的地址public final static String dataUrl = "https://p.bokecc.com/demo/videoinfo.json";
 
-第二种方法：在代码中配置视频Id,具体如下，找到com.bokecc.vod.data.DataUtil这个类：
+第二种方法：在代码中配置视频Id,具体如下，找到com.bokecc.vod.data.DataUtil这个类，在videoIds数组中配置视频ID：
 
 ```
 public class DataUtil {
@@ -743,6 +743,8 @@ public class DataUtil {
 }
 ```
 然后注释掉com.bokecc.vod.MainActivity中的initData()方法，调用DataUtil.getVideoList()获得数据填充;
+
+```
 //TODO 待播放视频ID列表，可根据需求自定义
 private String[] playVideoIds = new String[] {
     "123456",
