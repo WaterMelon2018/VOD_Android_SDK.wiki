@@ -642,25 +642,107 @@ private OnErrorListener onErrorListener = new OnErrorListener() {
 
 player.setOnErrorListener(onErrorListener);
 ```
+## 4.8 倍速功能
 
-## 4.7 如何更好的使用SDK Demo
+倍速功能使用第三方库IjkMediaPlayer v0.8.4来实现。倍速播放功能需要使用DWIjkMediaPlayer类，该类继承自第三方库IjkMediaPlayer的IjkMediaPlayer类，该类的使用方法和DWMediaPlayer一样。
+
+IjkMeidaPlayer的github地址如下：（请参考链接：https://github.com/Bilibili/ijkplayer）
+
+设置倍速方法如下：
+
+```
+player.setSpeed();
+```
+
+**ijkspeed文件夹为ijk所需要的so文件和jar，请放到自己的工程目录使用。**
+
+## 4.9 辅助调试工具
+
+SDK提供HTTP通信日志调试功能。在使用SDK进行播放、上传、下载过程中，如果遇到与网络通信相关的问题，可通过设置HTTP日志的级别获取通信信息。使用示例如下：
+
+```
+// 设置HTTP通信日志级别
+HttpUtil.LOG_LEVEL = HttpLogLevel.DETAIL;
+```
+
+默认日志级别为GENERAL（记录HTTP通信发生时间、响应状态码）。
+
+## 4.10 问答统计功能
+
+要统计问答的结果，只需在提交答案时调用下面这个方法：
+
+
+```
+* @param vid 加密的视频ID
+* @param qid 问题ID
+* @param answer 用户选择的选项ID，以逗号分隔多个选项ID。如1345是单选；2067,3092,4789是多选。
+* @param status 用户答题的结果。1=正确；0=错误。
+
+QaStatistics.reportQaResult(String vid, String qid, String answer, String status);
+```
+## 4.11 授权验证功能
+从服务器获取授权验证信息，可以通过调用player的setOnAuthMsgListener(OnAuthMsgListener onAuthMsgListener)方法，在该接口中回调授权验证信息。
+```
+* @param enable 视频是否可以完整播放 0:不允许完整播放 1:允许完整播放
+* @param freetime 视频试看时间,单位:秒
+* @param messaage 不允许播放,或者试看结束时播放器显示的提示内容
+    
+player.setOnAuthMsgListener(new OnAuthMsgListener() {
+            @Override
+            public void onAuthMsg(int enable,int freetime, String messaage) {
+                
+            }
+        });
+``` 
+# 5. 如何使用SDK Demo
 
 SDK Demo是使用SDK对接获得场景视频云服务的示例源码，目前支持Android4.0及以上版本。Demo的设计旨在展示SDK各项功能的使用方法，如果希望应用获得更好的使用体验，可根据需求自行更改。
 
-### 4.7.1 准备
+## 5.1 Demo简介
+Demo提供了一个演示账号，可以查看SDK的各项功能，Demo包含播放、上传和下载三个功能模块，演示账号没有上传视频的权限，如需查看上传功能，请替换为自己的账号：
 
-在编译安装Demo前，请按照以下操作进行配置：
+1. 播放模块，展示了在线播放，屏幕缩放，清晰度切换，字幕等功能，具体实现请参考com.bokecc.vod.play目录。
 
-1. 设置帐户信息，在ConfigUtil类中配置USERID（帐户ID）和API KEY。
+2. 上传模块，展示了视频上传的处理流程，及如何使用SDK进行后台上传，具体实现请参考com.bokecc.vod.upload目录。
+
+3. 下载模块，展示了视频下载的处理流程，及如何使用SDK进行后台下载，具体实现请参考com.bokecc.vod.download目录。
+
+## 5.2 如何将Demo替换为自己的账号
+
+1. 设置帐户信息，在com.bokecc.vod.ConfigUtil类中配置userId （帐户ID）和key
 
 ```
-public final static String API_KEY = "API KEY";
-public final static String USERID = "123456";
+//账号ID 可以替换为自己的
+public static final String userId = "";
+/可以替换为自己的key
+public static final String key = "";
 ```
 
-2. 添加播放列表，在PlayFragment类中配置playVideoIds（可播放的视频ID）。
+2. 配置播放和下载的视频信息
+
+第一种方式：从服务端获取要播放的数据，自行解析填充数据，将Demo的播放数据地址修改为自己的，修改地址的类是com.bokecc.vod.ConfigUtil，
+修改这个常量的地址public final static String dataUrl = "https://p.bokecc.com/demo/videoinfo.json";
+
+第二种方法：在代码中配置视频Id,具体如下，找到com.bokecc.vod.data.DataUtil这个类：
 
 ```
+public class DataUtil {
+
+    static int[] videoImgs = new int[]{R.mipmap.iv_default_img,R.mipmap.iv_default_img,R.mipmap.iv_default_img};
+    static String[] videoTitles = new String[]{"Android云点播1","Android云点播2","Android云点播3"};
+    static String[] videoIds = new String[]{"视频ID1","视频ID2","视频ID3"};
+
+    public static ArrayList<HuodeVideoInfo> getVideoList(){
+        ArrayList<HuodeVideoInfo> datas = new ArrayList<>();
+        for (int i=0;i<videoImgs.length;i++){
+            HuodeVideoInfo videoInfo = new HuodeVideoInfo(videoImgs[i],videoTitles[i],videoIds[i]);
+            datas.add(videoInfo);
+        }
+        return datas;
+    }
+}
+```
+然后注释掉com.bokecc.vod.MainActivity中的initData()方法，调用DataUtil.getVideoList()获得数据填充;
 //TODO 待播放视频ID列表，可根据需求自定义
 private String[] playVideoIds = new String[] {
     "123456",
@@ -679,16 +761,6 @@ private String[] downloadVideoIds = new String[] {
     "345678", 
     "111111"};
 ```
-
-### 4.7.2 功能模块简介
-
-Demo包含播放、上传和下载三个功能模块：
-
-1. 播放模块，展示了在线播放，屏幕缩放，清晰度切换，字幕等功能，具体实现请参考PlayFragment及MediaPlayActivity类。
-
-2. 上传模块，展示了视频上传的处理流程，及如何使用SDK进行后台上传，具体实现请参考UploadFragment及UploadService类。
-
-3. 下载模块，展示了视频下载的处理流程，及如何使用SDK进行后台下载，具体实现请参考DownloadFragment及DownloadService类。
 
 ### 4.7.3 demo使用注意事项
 
@@ -785,59 +857,6 @@ VideoCompress.compressVideoLow(filePath, compressOutPut, new VideoCompress.Compr
                 }
             });
 ```
-
-## 4.8 倍速功能
-
-倍速功能使用第三方库IjkMediaPlayer v0.8.4来实现。倍速播放功能需要使用DWIjkMediaPlayer类，该类继承自第三方库IjkMediaPlayer的IjkMediaPlayer类，该类的使用方法和DWMediaPlayer一样。
-
-IjkMeidaPlayer的github地址如下：（请参考链接：https://github.com/Bilibili/ijkplayer）
-
-设置倍速方法如下：
-
-```
-player.setSpeed();
-```
-
-**ijkspeed文件夹为ijk所需要的so文件和jar，请放到自己的工程目录使用。**
-
-## 4.9 辅助调试工具
-
-SDK提供HTTP通信日志调试功能。在使用SDK进行播放、上传、下载过程中，如果遇到与网络通信相关的问题，可通过设置HTTP日志的级别获取通信信息。使用示例如下：
-
-```
-// 设置HTTP通信日志级别
-HttpUtil.LOG_LEVEL = HttpLogLevel.DETAIL;
-```
-
-默认日志级别为GENERAL（记录HTTP通信发生时间、响应状态码）。
-
-## 4.10 问答统计功能
-
-要统计问答的结果，只需在提交答案时调用下面这个方法：
-
-
-```
-* @param vid 加密的视频ID
-* @param qid 问题ID
-* @param answer 用户选择的选项ID，以逗号分隔多个选项ID。如1345是单选；2067,3092,4789是多选。
-* @param status 用户答题的结果。1=正确；0=错误。
-
-QaStatistics.reportQaResult(String vid, String qid, String answer, String status);
-```
-## 4.11 授权验证功能
-从服务器获取授权验证信息，可以通过调用player的setOnAuthMsgListener(OnAuthMsgListener onAuthMsgListener)方法，在该接口中回调授权验证信息。
-```
-* @param enable 视频是否可以完整播放 0:不允许完整播放 1:允许完整播放
-* @param freetime 视频试看时间,单位:秒
-* @param messaage 不允许播放,或者试看结束时播放器显示的提示内容
-    
-player.setOnAuthMsgListener(new OnAuthMsgListener() {
-            @Override
-            public void onAuthMsg(int enable,int freetime, String messaage) {
-                
-            }
-        });
-``` 
 # 5. API查询
 
 https://github.com/CCVideo/VOD_Android_SDK/tree/master/doc/api
