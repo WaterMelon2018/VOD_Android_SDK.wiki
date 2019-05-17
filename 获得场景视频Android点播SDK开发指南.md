@@ -70,7 +70,7 @@ dependencies {
     implementation 'com.bokecc:http:1.1.0'
     //使用DWIjkMediaPlayer 倍速播放器引入
     implementation 'com.bokecc:speedplay:2.19.0'
-    //下载和播放本地v6加密的视频必须引用
+    //播放v6加密的视频必须引用，v4加密的视频无需引用
     implementation 'com.bokecc:drmv6:2.19.0'
     //上传视频时使用压缩功能时需要引用
     implementation 'com.bokecc:compressvideo:1.0.0'
@@ -145,6 +145,18 @@ public class HuodeApplication extends Application {
 
 ```
 
+在AndroidManifest.xml文件中配置自定义的HuodeApplication：
+
+```
+<application
+        android:name=".HuodeApplication"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
+        android:usesCleartextTraffic="true">
+```
 ### 3.3.1 在线播放
 
 使用SDK的在线播放功能时，需设置视频ID、账户ID、API KEY、授权码verificationCode（注：开通授权验证功能需要配置授权码，没开通此功能授权码留空,Demo的verificationCode是从上个页面传值过来，实际使用时根据具体业务逻辑调整）及Context（上下文信息）即可播放云端视频。具体实现方式如下：
