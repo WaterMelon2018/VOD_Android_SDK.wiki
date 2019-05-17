@@ -91,7 +91,59 @@ dependencies {
 
 ## 3.3 视频播放
 
-SDK视频播放由DWMediaPlayer类实现，DWMediaPlayer继承了Android的媒体播放器MediaPlayer类，并重载其prepare()和prepareAsync()方法。使用DWMediaPlayer既可播放CC视频云服务平台下的视频（以下简称在线播放），也可播放本地视频。
+SDK视频播放由DWMediaPlayer类实现，DWMediaPlayer继承了Android的媒体播放器MediaPlayer类，并重载其prepare()和prepareAsync()方法。使用DWMediaPlayer既可播放获得场景视频云服务平台下的视频（以下简称在线播放），也可播放本地视频，播放加密视频需要启动DRMServer，启动DRMServer后可以播放加密视频和非加密视频，若只是播放非加密视频不需要启动DRMServer。
+
+在自定义的HuodeApplication启动DRMServer：
+
+```
+public class HuodeApplication extends Application {
+
+    private static DRMServer drmServer;
+    private static int drmServerPort;
+  
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        startDRMServer();
+    }
+
+    // 启动DRMServer
+    public void startDRMServer() {
+        if (drmServer == null) {
+            drmServer = new DRMServer();
+            drmServer.setRequestRetryCount(20);
+        }
+
+        try {
+            drmServer.start();
+            setDrmServerPort(drmServer.getPort());
+        } catch (Exception e) {
+            Toast.makeText(getApplicationContext(), "启动解密服务失败，请检查网络限制情况:"+e.getMessage(), Toast.LENGTH_LONG).show();
+        }
+    }
+
+    @Override
+    public void onTerminate() {
+        if (drmServer != null) {
+            drmServer.stop();
+        }
+        super.onTerminate();
+    }
+
+    public static int getDrmServerPort() {
+        return drmServerPort;
+    }
+
+    public void setDrmServerPort(int drmServerPort) {
+        this.drmServerPort = drmServerPort;
+    }
+
+    public static DRMServer getDRMServer() {
+        return drmServer;
+    }
+}
+
+```
 
 ### 3.3.1 在线播放
 
