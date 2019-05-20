@@ -49,7 +49,7 @@
 # 3. 快速集成
 
 ## 3.1 导入SDK
-有两种引入SDK的方式，第一种是使用Gradle方式，第二种是引用Jar包，需要下载最新版本的SDK，下载地址为：[CCVideo/VOD_Android_SDK](https://github.com/CCVideo/VOD_Android_SDK)
+有两种引入SDK的方式，第一种是使用Gradle方式，第二种是引用Jar包
 ### 3.1.1 使用Gradle方式
 1.在Project的build.gradle的文件配置 maven {url 'https://dl.bintray.com/bokecc/maven'}
 ```
@@ -78,7 +78,7 @@ dependencies {
 ```
 
 ### 3.1.2 以引用Jar包的方式导入SDK
-将Huodesdk.jar添加到Android项目中，并配置当前项目可正确的引用此类库
+下载最新版本的SDK，下载地址为：[CCVideo/VOD_Android_SDK](https://github.com/CCVideo/VOD_Android_SDK)，将Huodesdk.jar添加到Android项目中，并配置当前项目可正确的引用此类库
 
 ## 3.2 配置项目的网络权限和文件读写权限：
 
