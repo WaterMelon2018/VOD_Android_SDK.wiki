@@ -103,6 +103,7 @@ public class HuodeApplication extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
+        initDWStorage();
         startDRMServer();
     }
 
@@ -119,6 +120,26 @@ public class HuodeApplication extends Application {
         } catch (Exception e) {
             Toast.makeText(getApplicationContext(), "启动解密服务失败，请检查网络限制情况:"+e.getMessage(), Toast.LENGTH_LONG).show();
         }
+    }
+
+    private void initDWStorage() {
+        DWSdkStorage myDWSdkStorage = new DWSdkStorage() {
+            private SharedPreferences sp = getApplicationContext().getSharedPreferences("mystorage", MODE_PRIVATE);
+
+            @Override
+            public void put(String key, String value) {
+                SharedPreferences.Editor editor = sp.edit();
+                editor.putString(key, value);
+                editor.commit();
+            }
+
+            @Override
+            public String get(String key) {
+                return sp.getString(key, "");
+            }
+        };
+
+        DWStorageUtil.setDWSdkStorage(myDWSdkStorage);
     }
 
     @Override
