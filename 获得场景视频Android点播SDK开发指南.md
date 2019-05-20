@@ -66,12 +66,11 @@ allprojects {
 dependencies {
     //获得场景视频SDK，必须引入
     implementation 'com.bokecc:vod:2.19.5'
-    //播放加密视频必须引用http
+    //播放加密视频必须引用http和drmv6
     implementation 'com.bokecc:http:1.1.0'
+    implementation 'com.bokecc:drmv6:2.19.0'
     //使用DWIjkMediaPlayer 倍速播放器引入
     implementation 'com.bokecc:speedplay:2.19.0'
-    //播放v6加密的视频必须引用，v4加密的视频无需引用
-    implementation 'com.bokecc:drmv6:2.19.0'
     //上传视频时使用压缩功能时需要引用
     implementation 'com.bokecc:compressvideo:1.0.0'
 }
